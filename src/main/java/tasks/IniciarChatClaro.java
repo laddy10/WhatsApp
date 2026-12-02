@@ -309,6 +309,7 @@ public class IniciarChatClaro implements Task {
                 "Gracias por comunicarte",
                 "como te encuentras",
                 "en que te puedo colaborar",
+                "Cuéntame, ¿en qué puedo ayudarte hoy?",
                 "finalizó",
                 "finalizo"
         };

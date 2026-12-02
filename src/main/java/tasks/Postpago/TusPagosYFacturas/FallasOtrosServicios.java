@@ -63,7 +63,30 @@ public class FallasOtrosServicios implements Task {
         CapturaDePantallaMovil.tomarCapturaPantalla("Validar imagen Claro Musica");
         ReportHooks.registrarPaso("Validar imagen Claro Musica");
 
-        actor.attemptsTo(Click.on(IMAGEN_CLARO_MUSICA), WaitFor.aTime(2000));
+        actor.attemptsTo(WaitFor.aTime(2000));
+
+        if (IMAGEN_CLARO_MUSICA_ALTERNATIVA.resolveFor(actor).isVisible()) {
+
+            ReportHooks.registrarPaso(
+                    "Se detectó imagen Claro Música en posición alternativa"
+            );
+
+            actor.attemptsTo(
+                    Click.on(IMAGEN_CLARO_MUSICA_ALTERNATIVA)
+            );
+
+        } else {
+
+            ReportHooks.registrarPaso(
+                    "Se detectó imagen Claro Música en posición habitual"
+            );
+
+            actor.attemptsTo(
+                    Click.on(IMAGEN_CLARO_MUSICA)
+            );
+        }
+
+        actor.attemptsTo(WaitFor.aTime(2000));
 
         CapturaDePantallaMovil.tomarCapturaPantalla("Ver imagen Claro Musica");
         ReportHooks.registrarPaso("Ver imagen Claro Musica");

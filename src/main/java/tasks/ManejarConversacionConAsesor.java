@@ -79,7 +79,8 @@ public class ManejarConversacionConAsesor implements Task {
                         "Número de documento",
                         "número de documento",
                         "Para brindarte una mejor atención",
-                        "compárteme por favor"
+                        "compárteme por favor",
+                        "Cuéntame, ¿en qué puedo ayudarte hoy?"
                 ).answeredBy(actor);
             }
 
@@ -191,7 +192,8 @@ public class ManejarConversacionConAsesor implements Task {
                 || TextoQueContengaX.verificarTexto("Número de documento").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("número de documento").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("Para brindarte una mejor atención").answeredBy(actor)
-                || TextoQueContengaX.verificarTexto("compárteme por favor").answeredBy(actor);
+                || TextoQueContengaX.verificarTexto("compárteme por favor").answeredBy(actor)
+                || TextoQueContengaX.verificarTexto("Cuéntame, ¿en qué puedo ayudarte hoy?").answeredBy(actor);
     }
 
     private boolean cierreAsesorVisible(Actor actor) {

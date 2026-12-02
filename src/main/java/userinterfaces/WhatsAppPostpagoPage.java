@@ -323,4 +323,10 @@ public class WhatsAppPostpagoPage {
                                   "//android.view.View[@content-desc='http://bit.ly/3DtS9az']"
                           )
                   );
+
+  public static final Target IMAGEN_CLARO_MUSICA_ALTERNATIVA =
+          Target.the("Foto Claro Musica en posición alternativa")
+                  .located(By.xpath(
+                          "(//android.widget.Button[@content-desc='Agrandar foto'])[2]"
+                  ));
 }

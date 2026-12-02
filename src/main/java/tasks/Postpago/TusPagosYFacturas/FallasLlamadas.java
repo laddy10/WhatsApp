@@ -8,6 +8,7 @@ import hooks.ReportHooks;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Validaciones.ValidarTextoQueContengaX;
 import interactions.comunes.Atras;
+import interactions.scroll.Scroll;
 import interactions.wait.WaitFor;
 import interactions.wait.WaitForTextContains;
 import interactions.wait.WaitForTextContainsWithTimeout;
@@ -195,13 +196,10 @@ public class FallasLlamadas implements Task {
          */
         actor.attemptsTo(
                 ValidarTextoQueContengaX.elTextoContiene(PASO_PASO_VIDEO),
-                Click.on(
-                        BTN_REPRODUCIR_VIDEO
-                ),
-
-                WaitFor.aTime(
-                        6000
-                )
+                Scroll.scrollUnaVista(),
+                WaitFor.aTime(1000),
+                Click.on(BTN_REPRODUCIR_VIDEO),
+                WaitFor.aTime(6000)
         );
 
 

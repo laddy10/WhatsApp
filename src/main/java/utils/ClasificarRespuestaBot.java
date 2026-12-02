@@ -29,12 +29,14 @@ public class ClasificarRespuestaBot {
                 || TextoQueContengaX.verificarTexto("como te encuentras").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("colaborar").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("Es un gusto atenderte").answeredBy(actor)
+                || TextoQueContengaX.verificarTexto("Cuéntame, ¿en qué puedo ayudarte hoy?").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("Nombre completo").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("nombre completo").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("Número de documento").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("número de documento").answeredBy(actor)
                 || TextoQueContengaX.verificarTexto("Para brindarte una mejor atención").answeredBy(actor)
-                || TextoQueContengaX.verificarTexto("compárteme por favor").answeredBy(actor)) {
+                || TextoQueContengaX.verificarTexto("compárteme por favor").answeredBy(actor))
+        {
 
             return EstadoConversacion.ESPERANDO_ASESOR;
         }
