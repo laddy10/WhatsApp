@@ -17,6 +17,7 @@ import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
+import questions.TextoQueContengaX;
 import utils.CapturaDePantallaMovil;
 import utils.ClasificarRespuestaBot;
 import utils.EstadoAtencionHumana;
@@ -30,6 +31,9 @@ public class IniciarChatClaro implements Task {
 
     private static final int TIMEOUT_RESPUESTA_SALUDO =
             Integer.getInteger("whatsapp.saludo.timeout.seconds", 40);
+
+    private static final String BOT_NO_DISPONIBLE =
+            "En este momento, no podemos atenderte";
 
     @Override
     public <T extends Actor> void performAs(T actor) {
@@ -168,6 +172,40 @@ public class IniciarChatClaro implements Task {
                         }
                     }
 
+                }
+
+                if (TextoQueContengaX
+                        .verificarTexto(BOT_NO_DISPONIBLE)
+                        .answeredBy(actor)) {
+
+                    ReportHooks.registrarPaso(
+                            "El bot informa que no puede atender en este momento."
+                    );
+
+                    CapturaDePantallaMovil.tomarCapturaPantalla(
+                            "Bot temporalmente no disponible"
+                    );
+
+                    actor.attemptsTo(
+                            Enter.theValue("Cierrecaso")
+                                    .into(TXT_ENVIAR_MENSAJE),
+                            Click.on(BTN_ENVIAR),
+                            WaitFor.aTime(60000)
+                    );
+
+                    CapturaDePantallaMovil.tomarCapturaPantalla(
+                            "Respuesta del bot despues de Cierrecaso"
+                    );
+
+                    ReportHooks.registrarPaso(
+                            "Se envio Cierrecaso por indisponibilidad del bot. "
+                                    + "Se conserva evidencia para analizar la respuesta."
+                    );
+
+                    throw new IllegalStateException(
+                            "Bot temporalmente no disponible. "
+                                    + "Se intento cerrar la conversacion."
+                    );
                 }
 
                 /*
@@ -310,6 +348,7 @@ public class IniciarChatClaro implements Task {
                 "como te encuentras",
                 "en que te puedo colaborar",
                 "Cuéntame, ¿en qué puedo ayudarte hoy?",
+                BOT_NO_DISPONIBLE,
                 "finalizó",
                 "finalizo"
         };

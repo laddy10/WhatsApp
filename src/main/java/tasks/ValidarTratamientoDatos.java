@@ -22,6 +22,7 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
+import questions.TextoQueContengaX;
 import utils.CapturaDePantallaMovil;
 import utils.UtilidadesAndroid;
 
@@ -30,8 +31,30 @@ public class ValidarTratamientoDatos implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
 
-        List<WebElementFacade> linktratamientodatos = LINK_TRATAMIENTO_DATOS.resolveAllFor(actor);
-        if (!linktratamientodatos.isEmpty()) {
+        List<WebElementFacade> linktratamientodatos =
+                LINK_TRATAMIENTO_DATOS.resolveAllFor(actor);
+
+        boolean politicaVisible =
+                TextoQueContengaX
+                        .verificarTexto(POLITICA_TRATAMIENTO)
+                        .answeredBy(actor);
+
+        if (linktratamientodatos.isEmpty()) {
+
+            actor.attemptsTo(
+                    ScrollGradual.bajar(0.25),
+                    WaitFor.aTime(1000)
+            );
+
+            linktratamientodatos =
+                    LINK_TRATAMIENTO_DATOS.resolveAllFor(actor);
+
+            politicaVisible =
+                    TextoQueContengaX
+                            .verificarTexto(POLITICA_TRATAMIENTO)
+                            .answeredBy(actor);
+        }
+        if (politicaVisible || !linktratamientodatos.isEmpty()) {
 
             CapturaDePantallaMovil.tomarCapturaPantalla(
                     "Seleccionar linea de consulta y Validar politica de tratamientos de datos");
