@@ -116,7 +116,7 @@ public class ValidarTratamientoDatos implements Task {
                 );
 
                 actor.attemptsTo(
-                        ScrollGradual.bajar(0.25),
+                        //ScrollGradual.bajar(0.25),
                         WaitFor.aTime(700)
                 );
 
