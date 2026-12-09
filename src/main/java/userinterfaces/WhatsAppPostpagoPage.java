@@ -329,4 +329,8 @@ public class WhatsAppPostpagoPage {
                   .located(By.xpath(
                           "(//android.widget.Button[@content-desc='Agrandar foto'])[2]"
                   ));
+
+  public static final Target BTN_SI_AUTORIZO_HOGAR =
+          Target.the("Boton Si, autorizo hogar").located(By.xpath("//android.widget.FrameLayout[@content-desc=\"Si\"]"));
+
 }
