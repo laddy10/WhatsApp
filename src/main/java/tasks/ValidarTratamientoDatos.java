@@ -138,6 +138,12 @@ public class ValidarTratamientoDatos implements Task {
                         Click.on(BTN_SI_AUTORIZO)
                 );
 
+            } else if (!btnsiautorizo.isEmpty()) {
+
+                actor.attemptsTo(
+                        Click.on(BTN_SI_AUTORIZO_HOGAR)
+                );
+
             } else {
 
                 /*
