@@ -103,11 +103,13 @@ public class ValidarTratamientoDatos implements Task {
 
             List<WebElementFacade> btnsi = BTN_SI2.resolveAllFor(actor);
             List<WebElementFacade> btnsiautorizo = BTN_SI_AUTORIZO.resolveAllFor(actor);
+            List<WebElementFacade> btnsiautorizohogar = BTN_SI_AUTORIZO_HOGAR.resolveAllFor(actor);
 
             int intentosScroll = 0;
 
             while (btnsi.isEmpty()
                     && btnsiautorizo.isEmpty()
+                    && btnsiautorizohogar.isEmpty()
                     && intentosScroll < 3) {
 
                 ReportHooks.registrarPaso(
@@ -116,12 +118,13 @@ public class ValidarTratamientoDatos implements Task {
                 );
 
                 actor.attemptsTo(
-                        //ScrollGradual.bajar(0.25),
+                        ScrollGradual.bajar(0.25),
                         WaitFor.aTime(700)
                 );
 
                 btnsi = BTN_SI2.resolveAllFor(actor);
                 btnsiautorizo = BTN_SI_AUTORIZO.resolveAllFor(actor);
+                btnsiautorizohogar = BTN_SI_AUTORIZO_HOGAR.resolveAllFor(actor);
 
                 intentosScroll++;
             }
@@ -138,7 +141,7 @@ public class ValidarTratamientoDatos implements Task {
                         Click.on(BTN_SI_AUTORIZO)
                 );
 
-            } else if (!btnsiautorizo.isEmpty()) {
+            } else if (!btnsiautorizohogar.isEmpty()) {
 
                 actor.attemptsTo(
                         Click.on(BTN_SI_AUTORIZO_HOGAR)

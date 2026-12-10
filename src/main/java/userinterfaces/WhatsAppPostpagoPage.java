@@ -331,6 +331,8 @@ public class WhatsAppPostpagoPage {
                   ));
 
   public static final Target BTN_SI_AUTORIZO_HOGAR =
-          Target.the("Boton Si, autorizo hogar").located(By.xpath("//android.widget.FrameLayout[@content-desc=\"Si\"]"));
-
+          Target.the("Boton Si, autorizo hogar")
+                  .located(By.xpath(
+                          "//android.widget.FrameLayout[@content-desc='Si' or @content-desc='Sí']"
+                  ));
 }
