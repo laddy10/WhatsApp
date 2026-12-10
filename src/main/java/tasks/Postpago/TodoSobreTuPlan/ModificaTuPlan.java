@@ -1,6 +1,7 @@
 package tasks.Postpago.TodoSobreTuPlan;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
+import static userinterfaces.WhatsAppPage.BTN_ENVIAR_2;
 import static utils.Constantes.*;
 import static utils.ConstantesPost.*;
 
@@ -14,6 +15,7 @@ import interactions.wait.WaitForTextContains;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.actions.Click;
 import tasks.SalirConversacion;
 import utils.CapturaDePantallaMovil;
 
@@ -28,7 +30,7 @@ public class ModificaTuPlan implements Task {
         ReportHooks.registrarPaso("Seleccionar opcion Modifica tu plan");
 
         actor.attemptsTo(
-                ClickElementByText.clickElementByText(ENVIAR),
+                Click.on(BTN_ENVIAR_2),
                 WaitForTextContains.withAnyTextContains(VER_OTROS_PLANES));
 
         CapturaDePantallaMovil.tomarCapturaPantalla("Validar botón Selecciona");

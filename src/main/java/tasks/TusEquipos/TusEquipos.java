@@ -1,6 +1,7 @@
 package tasks.TusEquipos;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
+import static userinterfaces.WhatsAppPage.BTN_ENVIAR_2;
 import static utils.Constantes.*;
 import static utils.ConstantesPost.*;
 
@@ -12,24 +13,25 @@ import interactions.wait.WaitForResponse;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.actions.Click;
 import utils.CapturaDePantallaMovil;
 
 public class TusEquipos implements Task {
 
-  @Override
-  public <T extends Actor> void performAs(T actor) {
-    actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(TUS_EQUIPOS));
+    @Override
+    public <T extends Actor> void performAs(T actor) {
+        actor.attemptsTo(ClickTextoQueContengaX.elTextoContiene(TUS_EQUIPOS));
 
-    CapturaDePantallaMovil.tomarCapturaPantalla("Seleccionar el menu Tus equipos");
-    ReportHooks.registrarPaso("Seleccionar el menu Tus equipos");
+        CapturaDePantallaMovil.tomarCapturaPantalla("Seleccionar el menu Tus equipos");
+        ReportHooks.registrarPaso("Seleccionar el menu Tus equipos");
 
-    actor.attemptsTo(
-        ClickElementByText.clickElementByText(ENVIAR),
-        WaitForResponse.withText(SELECCIONA),
-        ValidarTextoQueContengaX.elTextoContiene(IMEI));
-  }
+        actor.attemptsTo(
+                Click.on(BTN_ENVIAR_2),
+                WaitForResponse.withText(SELECCIONA),
+                ValidarTextoQueContengaX.elTextoContiene(IMEI));
+    }
 
-  public static Performable tusEquipos() {
-    return instrumented(TusEquipos.class);
-  }
+    public static Performable tusEquipos() {
+        return instrumented(TusEquipos.class);
+    }
 }

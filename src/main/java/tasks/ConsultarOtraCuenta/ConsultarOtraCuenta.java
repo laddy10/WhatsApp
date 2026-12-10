@@ -1,8 +1,7 @@
 package tasks.ConsultarOtraCuenta;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
-import static userinterfaces.WhatsAppPage.BTN_ENVIAR;
-import static userinterfaces.WhatsAppPage.TXT_ENVIAR_MENSAJE;
+import static userinterfaces.WhatsAppPage.*;
 import static utils.Constantes.*;
 
 import hooks.ReportHooks;
@@ -29,7 +28,7 @@ public class ConsultarOtraCuenta implements Task {
         ReportHooks.registrarPaso("Seleccionar Consultar otra cuenta");
 
         actor.attemptsTo(
-                ClickElementByText.clickElementByText(ENVIAR),
+                Click.on(BTN_ENVIAR_2),
                 WaitForTextContains.withAnyTextContains(CUENTA_PROPIA),
                 ValidarTextoQueContengaX.elTextoContiene(CONSULTA_FORMA_RAPIDA));
 

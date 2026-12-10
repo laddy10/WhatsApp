@@ -38,7 +38,7 @@ public class PaquetesYRecargasPost implements Task {
         ReportHooks.registrarPaso("Dar clic opción Paquetes y recargas");
 
         actor.attemptsTo(
-                ClickElementByText.clickElementByText(ENVIAR),
+                Click.on(BTN_ENVIAR_2),
                 WaitForTextContains.withTextContains(MENU_PRINCIPAL));
 
         CapturaDePantallaMovil.tomarCapturaPantalla("Validar mensaje y link de compra");
