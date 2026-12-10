@@ -5,8 +5,7 @@ import static userinterfaces.WhatsAppPage.BTN_ENVIAR;
 import static userinterfaces.WhatsAppPage.TXT_ENVIAR_MENSAJE;
 import static userinterfaces.WhatsAppPostpagoPage.TXT_MARCAR_COMO_LEIDO;
 import static utils.Constantes.*;
-import static utils.ConstantesPost.ESTADO_ROAMING;
-import static utils.ConstantesPost.FECHA_DESACTIVACION;
+import static utils.ConstantesPost.*;
 
 import hooks.ReportHooks;
 import interactions.Validaciones.ValidarTextoQueContengaX;
@@ -24,6 +23,7 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.questions.Presence;
+import questions.TextoQueContengaX;
 import tasks.SalirConversacion;
 import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
@@ -76,16 +76,36 @@ public class AdministarRoaming extends AndroidObject implements Task {
             actor.attemptsTo(
                     Enter.theValue(codigoVerificacion.toString()).into(TXT_ENVIAR_MENSAJE),
                     Click.on(BTN_ENVIAR),
-                    WaitForTextContains.withAnyTextContains(ESTADO_ROAMING));
+                    WaitForTextContains.withAnyTextContains(ESTADO_ROAMING, ROAMING_NO_ESTA_ACTIVO));
 
         } catch (Exception e) {
             System.out.println("Error al ingresar el código de verificación: " + e.getMessage());
         }
 
-        actor.attemptsTo(
-                ValidarTextoQueContengaX.elTextoContiene(ESTADO_ROAMING),
-                ValidarTextoQueContengaX.elTextoContiene(FECHA_DESACTIVACION));
+        if (TextoQueContengaX
+                .verificarTexto(ROAMING_NO_ESTA_ACTIVO)
+                .answeredBy(actor)) {
 
+            actor.attemptsTo(
+                    ValidarTextoQueContengaX.elTextoContiene(
+                            ROAMING_NO_ESTA_ACTIVO),
+                    ValidarTextoQueContengaX.elTextoContiene(
+                            FECHA_DESACTIVACION)
+            );
+
+            ReportHooks.registrarPaso(
+                    "Se valida que el servicio de Roaming no está activo"
+            );
+
+        } else {
+
+            actor.attemptsTo(
+                    ValidarTextoQueContengaX.elTextoContiene(
+                            ESTADO_ROAMING),
+                    ValidarTextoQueContengaX.elTextoContiene(
+                            FECHA_DESACTIVACION)
+            );
+        }
         CapturaDePantallaMovil.tomarCapturaPantalla("Validación estado Roaming");
         ReportHooks.registrarPaso("Validación estado Roaming");
 
