@@ -523,26 +523,7 @@ Feature: Validar los flujos de WhatsApp para líneas Postpago
     And Vaciar chat
 
 
-
   @Whatsapp_Post_34
-  Scenario: Otras opciones - Roaming Internacional - Administar Roaming-Activar roaming con vigencia definida
-    Given Ingresar a WhatsAPP
-    When Validar Version de la App
-    And Buscar el chat de Claro Colombia
-    And Iniciar el chat con Claro Colombia
-    And Seleccionar linea de consulta postpago - numeroRoamingPost
-    And Validar politica de tratamientos de datos
-    And Seleccionar menu principal Post
-    And Seleccionar otras opciones
-    And Clic boton selecciona
-    And Seleccionar Roaming internacional
-    And Clic en Administrar Roaming
-    And Ingresar el codigo que llega en el mensaje de texto
-    Then Activar roaming con vigencia definida
-    And Vaciar chat
-
-
-  @Whatsapp_Post_35
   Scenario: Otras opciones - Roaming Internacional - Administar Roaming-Activar roaming con vigencia indefinida
     Given Ingresar a WhatsAPP
     When Validar Version de la App
@@ -557,6 +538,24 @@ Feature: Validar los flujos de WhatsApp para líneas Postpago
     And Clic en Administrar Roaming
     And Ingresar el codigo que llega en el mensaje de texto
     Then Activar roaming con vigencia indefinida
+    And Vaciar chat
+
+
+  @Whatsapp_Post_35
+  Scenario: Otras opciones - Roaming Internacional - Administar Roaming-Activar roaming con vigencia definida
+    Given Ingresar a WhatsAPP
+    When Validar Version de la App
+    And Buscar el chat de Claro Colombia
+    And Iniciar el chat con Claro Colombia
+    And Seleccionar linea de consulta postpago - numeroRoamingPost
+    And Validar politica de tratamientos de datos
+    And Seleccionar menu principal Post
+    And Seleccionar otras opciones
+    And Clic boton selecciona
+    And Seleccionar Roaming internacional
+    And Clic en Administrar Roaming
+    And Ingresar el codigo que llega en el mensaje de texto
+    Then Activar roaming con vigencia definida
     And Vaciar chat
 
 

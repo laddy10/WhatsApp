@@ -367,7 +367,7 @@ public class ConstantesPost {
     public static final String ROAMING_QUEDO_ACTIVO = "quedó activo";
     public static final String ROAMING_ESTARA_ACTIVO = "Tu servicio roaming estará activo";
     public static final String BTN_VIGENCIA_INDEFINIDA = "Vigencia indefinida";
-    public static final String ROAMING_FORMA_INDEFINIDA = "de forma indefinida";
+    public static final String ROAMING_FORMA_INDEFINIDA = "con vigencia indefinida";
     public static final String MENSAJE_DESPEDIDA_BOT = "¡Me encanta poder ayudarte!";
 
     public static final String MUNDO_CLARO = "Mundo Claro";
