@@ -42,6 +42,7 @@ public class TransaccionPSEHogar extends AndroidObject implements Task {
                 Click.on(CHECK_SELECCIONAR_MEDIO_PAGO),
                 WaitForTextContains.withAnyTextContains(TARJETA_CREDITO),
                 Click.on(BTN_DEBITO_BANCARIO_PSE),
+                ScrollGradual.bajar(0.20),
                 WaitForResponse.withText(CONTINUAR_BUTTON)
         );
 
@@ -49,16 +50,14 @@ public class TransaccionPSEHogar extends AndroidObject implements Task {
         ReportHooks.registrarPaso("Seleccionar PSE y continuar Hogar");
 
         actor.attemptsTo(
-                ScrollGradual.bajar(0.20),
                 ClickTextoQueContengaX.elTextoContiene(CONTINUAR_BUTTON)
         );
 
         // Esperar a que cargue el formulario PSE
         actor.attemptsTo(
-                WaitForTextContains.withAnyTextContains(PAGO_DE_FACTURAS, PAGA_TU_FACTURA_POSTPAGO),
+                WaitForTextContains.withAnyTextContains("Diligencia el formulario", "Banco o Billetera digital"),
                 ValidarTextoQueContengaX.elTextoContiene(PORTAL_PAGOS_Y_RECARGAS),
-                ValidarTextoQueContengaX.elTextoContiene(REFERENCIA),
-                ValidarTextoQueContengaX.elTextoContiene(DESCRIPCION_COMPRA_HOGAR)
+                ValidarTextoQueContengaX.elTextoContiene(DEBITO_BANCARIO_PSE)
         );
 
         CapturaDePantallaMovil.tomarCapturaPantalla("Formulario PSE cargado Hogar");
@@ -106,11 +105,25 @@ public class TransaccionPSEHogar extends AndroidObject implements Task {
 
         // Scroll para llenar campos restantes
         actor.attemptsTo(
-                ScrollGradual.bajar(0.25),
-                Enter.theValue(CELULAR_FICTICIO).into(TXT_NUMERO_CELULAR),
-                WaitFor.aTime(1000),
-               // Enter.theValue("Calle 100 # 15-20").into(TXT_DIRECCION),
-               // WaitFor.aTime(1000),
+                ScrollGradual.bajar(0.30)
+        );
+
+        String celularActual = TXT_NUMERO_CELULAR.resolveFor(actor).getText();
+        if (celularActual == null || celularActual.trim().isEmpty()) {
+            actor.attemptsTo(
+                    Enter.theValue(CELULAR_FICTICIO).into(TXT_NUMERO_CELULAR),
+                    WaitFor.aTime(1000)
+            );
+        }
+
+        if (TXT_DIRECCION.resolveFor(actor).isVisible()) {
+            actor.attemptsTo(
+                    Enter.theValue("Calle 100 # 15-20").into(TXT_DIRECCION),
+                    WaitFor.aTime(1000)
+            );
+        }
+
+        actor.attemptsTo(
                 Enter.theValue(CORREO_FICTICIO).into(TXT_CORREO_ELECTRONICO),
                 WaitFor.aTime(1000)
         );
