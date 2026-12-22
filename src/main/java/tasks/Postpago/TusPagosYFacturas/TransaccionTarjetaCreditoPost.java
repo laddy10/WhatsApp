@@ -16,12 +16,15 @@ import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 import tasks.SalirConversacion;
 import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 import utils.TestDataProvider;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isEnabled;
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isNotVisible;
 import static userinterfaces.WhatsAppPostpagoPage.*;
 import static utils.ConstantesPost.*;
 
@@ -85,10 +88,30 @@ public class TransaccionTarjetaCreditoPost extends AndroidObject implements Task
         // Digitar la cédula
         digitarSoloNumeros(actor, NUMERO_CEDULA_FICTICIO);
 
-        actor.attemptsTo(
-                WaitFor.aTime(1000),
+        actor.attemptsTo(WaitFor.aTime(1000));
 
-                // Dar foco al campo de fecha
+        // Validar ventana emergente de autocompletado de Chrome
+        if (textoContiene(actor, "Autocompletar más inteligente")) {
+
+            CapturaDePantallaMovil.tomarCapturaPantalla(
+                    "Ventana emergente de autocompletado de Chrome"
+            );
+
+            ReportHooks.registrarPaso(
+                    "Se detectó ventana de autocompletado de Chrome"
+            );
+
+            actor.attemptsTo(
+                    Click.on(BTN_ENTENDIDO_CHROME),
+                    WaitUntil.the(BTN_ENTENDIDO_CHROME, isNotVisible())
+                            .forNoMoreThan(10).seconds()
+            );
+        }
+
+        // Dar foco al campo de fecha
+        actor.attemptsTo(
+                WaitUntil.the(TXT_FECHA_EXPIRACION, isEnabled())
+                        .forNoMoreThan(10).seconds(),
                 Click.on(TXT_FECHA_EXPIRACION)
         );
 

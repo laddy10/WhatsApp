@@ -335,4 +335,8 @@ public class WhatsAppPostpagoPage {
                   .located(By.xpath(
                           "//android.widget.FrameLayout[@content-desc='Si' or @content-desc='Sí']"
                   ));
+
+  public static final Target BTN_ENTENDIDO_CHROME =
+          Target.the("Botón Entendido de Chrome")
+                  .located(By.xpath("//*[@text='Entendido']"));
 }

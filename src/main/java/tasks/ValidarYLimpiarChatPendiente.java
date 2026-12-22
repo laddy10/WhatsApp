@@ -26,6 +26,9 @@ public class ValidarYLimpiarChatPendiente implements Task {
     private static final String TEXTO_TRATAMIENTO_DATOS =
             POLITICA_TRATAMIENTO;
 
+    private static final String TEXTO_TRATAMIENTO_DATOS_MAYUS =
+            "Política de Tratamiento de la Información";
+
     /*
      * Primera variante observada:
      *
@@ -225,6 +228,7 @@ public class ValidarYLimpiarChatPendiente implements Task {
             actor.attemptsTo(
                     WaitForTextContains.withAnyTextContains(
                             TEXTO_TRATAMIENTO_DATOS,
+                            TEXTO_TRATAMIENTO_DATOS_MAYUS,
                             TEXTO_MENU_PRINCIPAL,
                             TEXTO_PAGAR_FACTURA,
                             TEXTO_NO_ENTENDI
@@ -300,6 +304,10 @@ public class ValidarYLimpiarChatPendiente implements Task {
 
         return TextoQueContengaX
                 .verificarTexto(TEXTO_TRATAMIENTO_DATOS)
+                .answeredBy(actor)
+
+                || TextoQueContengaX
+                .verificarTexto(TEXTO_TRATAMIENTO_DATOS_MAYUS)
                 .answeredBy(actor);
     }
 
