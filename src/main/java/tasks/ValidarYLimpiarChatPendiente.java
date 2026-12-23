@@ -17,6 +17,7 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import questions.TextoQueContengaX;
+import utils.AndroidObject;
 import utils.CapturaDePantallaMovil;
 
 import java.util.List;
@@ -302,13 +303,23 @@ public class ValidarYLimpiarChatPendiente implements Task {
      */
     public static boolean hayTratamientoDatosPendiente(Actor actor) {
 
+        AndroidObject android = new AndroidObject();
+
         return TextoQueContengaX
                 .verificarTexto(TEXTO_TRATAMIENTO_DATOS)
                 .answeredBy(actor)
 
                 || TextoQueContengaX
                 .verificarTexto(TEXTO_TRATAMIENTO_DATOS_MAYUS)
-                .answeredBy(actor);
+                .answeredBy(actor)
+
+                || android.textoContiene(actor, TEXTO_TRATAMIENTO_DATOS)
+
+                || android.textoContiene(actor, TEXTO_TRATAMIENTO_DATOS_MAYUS)
+
+                || android.textoContiene(actor, TEXTO_PREGUNTA_AUTORIZACION_1)
+
+                || android.textoContiene(actor, TEXTO_PREGUNTA_AUTORIZACION_2);
     }
 
     /*
